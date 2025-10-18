@@ -17,6 +17,9 @@ datasource db {
 enum TechnicianType {
   CAR_ACCESSORIES
   CCTV
+  RESELLER_CAR
+  RESELLER_CCTV
+  BATTERY
 }
 
 enum RecipientStatus {

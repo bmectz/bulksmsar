@@ -19,9 +19,9 @@ export default function TechnicianModal({
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [verified, setVerified] = useState(false);
-  const [type, setType] = useState<"CAR_ACCESSORIES" | "CCTV">(
-    "CAR_ACCESSORIES"
-  );
+  const [type, setType] = useState<
+    "CAR_ACCESSORIES" | "CCTV" | "RESELLER_CAR" | "RESELLER_CCTV" | "BATTERY"
+  >("CAR_ACCESSORIES");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -136,14 +136,23 @@ export default function TechnicianModal({
               value={type}
               onChange={(e) => {
                 const value = e.target.value;
-                if (value === "CAR_ACCESSORIES" || value === "CCTV") {
+                if (
+                  value === "CAR_ACCESSORIES" ||
+                  value === "CCTV" ||
+                  value === "BATTERY" ||
+                  value === "RESELLER_CCTV" ||
+                  value === "RESELLER_CAR"
+                ) {
                   setType(value);
                 }
               }}
               className="w-full border px-3 py-2 rounded"
             >
-              <option value="CAR_ACCESSORIES">Car Accessories</option>
-              <option value="CCTV">CCTV</option>
+              <option value="CAR_ACCESSORIES">CAR TECHNITIANS</option>
+              <option value="CCTV">CCTV TECHNITIANS</option>
+              <option value="BATTERY">BATTERY</option>
+              <option value="RESELLER_CCTV">RESELLER CCTV</option>
+              <option value="RESELLER_CAR">RESELLER CAR</option>
             </select>
           </div>
           <div>

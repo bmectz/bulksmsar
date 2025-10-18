@@ -13,7 +13,12 @@ export type Technician = {
   id: string;
   name: string;
   phone: string;
-  type: "CAR_ACCESSORIES" | "CCTV";
+  type:
+    | "CAR_ACCESSORIES"
+    | "CCTV"
+    | "RESELLER_CAR"
+    | "RESELLER_CCTV"
+    | "BATTERY";
   verified: boolean;
   createdAt: string;
 };

@@ -3,7 +3,12 @@ import { prisma } from "@/db/prisma";
 import AfricasTalking from "africastalking";
 
 type Body = {
-  type: "CAR_ACCESSORIES" | "CCTV";
+  type:
+    | "CAR_ACCESSORIES"
+    | "CCTV"
+    | "RESELLER_CAR"
+    | "RESELLER_CCTV"
+    | "BATTERY";
   message: string;
   from?: string;
 };

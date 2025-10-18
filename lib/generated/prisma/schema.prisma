@@ -5,9 +5,8 @@
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
 generator client {
-  provider      = "prisma-client-js"
-  output        = "../lib/generated/prisma"
-  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+  provider = "prisma-client-js"
+  output   = "../lib/generated/prisma"
 }
 
 datasource db {
@@ -18,6 +17,9 @@ datasource db {
 enum TechnicianType {
   CAR_ACCESSORIES
   CCTV
+  RESELLER_CAR
+  RESELLER_CCTV
+  BATTERY
 }
 
 enum RecipientStatus {

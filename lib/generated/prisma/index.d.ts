@@ -35,7 +35,10 @@ export type SMSRecipient = $Result.DefaultSelection<Prisma.$SMSRecipientPayload>
 export namespace $Enums {
   export const TechnicianType: {
   CAR_ACCESSORIES: 'CAR_ACCESSORIES',
-  CCTV: 'CCTV'
+  CCTV: 'CCTV',
+  RESELLER_CAR: 'RESELLER_CAR',
+  RESELLER_CCTV: 'RESELLER_CCTV',
+  BATTERY: 'BATTERY'
 };
 
 export type TechnicianType = (typeof TechnicianType)[keyof typeof TechnicianType]

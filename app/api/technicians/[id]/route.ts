@@ -24,7 +24,7 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  console.log("Incomming ID: ", id);
+  // console.log("Incomming ID: ", id);
   try {
     await prisma.technician.delete({ where: { id } });
     return NextResponse.json({ success: true });

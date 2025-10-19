@@ -54,7 +54,7 @@ export async function POST(req: Request) {
   const AT_API_KEY = process.env.AT_API_KEY;
 
   if (AT_USERNAME && AT_API_KEY) {
-    console.log("ATS: ", AT_USERNAME, AT_API_KEY);
+    // console.log("ATS: ", AT_USERNAME, AT_API_KEY);
     //seend sms
     try {
       console.log("sms1");
@@ -63,11 +63,11 @@ export async function POST(req: Request) {
         apiKey: AT_API_KEY,
         username: AT_USERNAME,
       });
-      console.log("Credentials: ", {
-        apiKey: process.env.AT_API_KEY || "",
-        username: process.env.AT_USERNAME || "",
-      });
-      console.log("AT: ", AT);
+      // console.log("Credentials: ", {
+      //   apiKey: process.env.AT_API_KEY || "",
+      //   username: process.env.AT_USERNAME || "",
+      // });
+      // console.log("AT: ", AT);
       const smsApi = AT.SMS;
       console.log("sms2");
       // provider accepts either an array or comma separated list

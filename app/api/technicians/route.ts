@@ -13,6 +13,8 @@ export async function POST(req: Request) {
   const { name, normalizedPhone, type, verified } = body;
   const phone = normalizedPhone;
 
+  console.log("Data creation:", { name, normalizedPhone, type, verified });
+
   if (!name || !phone || !type) {
     return NextResponse.json(
       { error: "name, phone and type are required" },

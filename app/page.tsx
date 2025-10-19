@@ -164,9 +164,10 @@ export default function Page() {
                   )}
                   <div className="flex items-center gap-2">
                     <div className="text-xs px-2 py-1 rounded bg-gray-100">
-                      {t.type === "CAR_ACCESSORIES"
+                      {t.type}
+                      {/* {t.type === "CAR_ACCESSORIES"
                         ? "Car Accessories"
-                        : "CCTV"}
+                        : "CCTV"} */}
                     </div>
                     <button
                       onClick={() => setSelectedTech(t)}

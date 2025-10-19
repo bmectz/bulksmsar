@@ -60,13 +60,19 @@ export async function POST(req: Request) {
       console.log("sms1");
       // const AT = africastalking;
       const AT = AfricasTalking({
+        apiKey: AT_API_KEY,
+        username: AT_USERNAME,
+      });
+      console.log("Credentials: ", {
         apiKey: process.env.AT_API_KEY || "",
         username: process.env.AT_USERNAME || "",
       });
+      console.log("AT: ", AT);
       const smsApi = AT.SMS;
       console.log("sms2");
       // provider accepts either an array or comma separated list
       const to = technicians.map((t) => t.phone);
+      console.log("To: ", to);
       console.log("TYPE: ", from);
       const res = await smsApi.send({
         to,

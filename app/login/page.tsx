@@ -21,7 +21,7 @@ export default function LoginPage() {
     if (res.ok) {
       window.location.href = "/";
     } else {
-      setError("Invalid username or password");
+      setError("haha! Invalid credentials");
       setLoading(false);
     }
   }

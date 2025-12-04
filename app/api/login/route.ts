@@ -4,8 +4,8 @@ export async function POST(req: Request) {
   const { username, password } = await req.json();
 
   if (
-    username === (process.env.APP_USERNAME || "admin") &&
-    (password === process.env.APP_PASSWORD || 12354)
+    username === (process.env.APP_USERNAME || "erang") &&
+    (password === process.env.APP_PASSWORD || 1411470)
   ) {
     // Create a simple session cookie
     const response = NextResponse.json({ success: true });

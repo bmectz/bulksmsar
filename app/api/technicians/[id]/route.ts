@@ -31,7 +31,7 @@ export async function DELETE(
   } catch (err) {
     console.log(err);
     return NextResponse.json(
-      { success: false, error: "Technician not found" },
+      { success: false, error: "Customer not found" },
       { status: 404 }
     );
   }

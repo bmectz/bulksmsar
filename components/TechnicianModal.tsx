@@ -20,8 +20,12 @@ export default function TechnicianModal({
   const [phone, setPhone] = useState("");
   const [verified, setVerified] = useState(false);
   const [type, setType] = useState<
-    "CAR_ACCESSORIES" | "CCTV" | "RESELLER_CAR" | "RESELLER_CCTV" | "BATTERY"
-  >("CAR_ACCESSORIES");
+    | "RESELLER_MIKOANI"
+    | "RESELLER_NJE_YA_NCHI"
+    | "RESELLER_KKOO"
+    | "MAFUNDI"
+    | "WALKING_CUSTOMERS"
+  >("RESELLER_MIKOANI");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -35,7 +39,7 @@ export default function TechnicianModal({
     } else {
       setName("");
       setPhone("");
-      setType("CAR_ACCESSORIES");
+      setType("RESELLER_MIKOANI");
       setVerified(false);
     }
   }, [existing, open]);
@@ -110,7 +114,7 @@ export default function TechnicianModal({
         onSubmit={handleSubmit}
         className="bg-white p-6 rounded shadow z-10 w-full max-w-md"
       >
-        <h3 className="text-lg font-semibold mb-3">Sajili Fundi</h3>
+        <h3 className="text-lg font-semibold mb-3">Sajili Mteja</h3>
         {error && <div className="text-sm text-red-600 mb-2">{error}</div>}
         <div className="space-y-3">
           <div>
@@ -137,22 +141,22 @@ export default function TechnicianModal({
               onChange={(e) => {
                 const value = e.target.value;
                 if (
-                  value === "CAR_ACCESSORIES" ||
-                  value === "CCTV" ||
-                  value === "BATTERY" ||
-                  value === "RESELLER_CCTV" ||
-                  value === "RESELLER_CAR"
+                  value === "RESELLER_MIKOANI" ||
+                  value === "RESELLER_NJE_YA_NCHI" ||
+                  value === "RESELLER_KKOO" ||
+                  value === "MAFUNDI" ||
+                  value === "WALKING_CUSTOMERS"
                 ) {
                   setType(value);
                 }
               }}
               className="w-full border px-3 py-2 rounded"
             >
-              <option value="CAR_ACCESSORIES">CAR TECHNITIANS</option>
-              <option value="CCTV">CCTV TECHNITIANS</option>
-              <option value="BATTERY">BATTERY</option>
-              <option value="RESELLER_CCTV">RESELLER CCTV</option>
-              <option value="RESELLER_CAR">RESELLER CAR</option>
+              <option value="RESELLER_MIKOANI">RESELLER MIKOANI</option>
+              <option value="RESELLER_NJE_YA_NCHI">RESELLER NJE YA NCHI</option>
+              <option value="RESELLER_KKOO">RESELLER KKOO</option>
+              <option value="MAFUNDI">MAFUNDI</option>
+              <option value="WALKING_CUSTOMERS">WALKING CUSTOMERS</option>
             </select>
           </div>
           <div>

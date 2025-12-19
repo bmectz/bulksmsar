@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 export async function POST(req: Request) {
   const { username, password } = await req.json();
 
-  if (username === "erang" && password === 1411470) {
+  if (username === "erang" && password === "1411470") {
     // Create a simple session cookie
     const response = NextResponse.json({ success: true });
     response.cookies.set("auth", "yes", {

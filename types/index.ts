@@ -14,11 +14,11 @@ export type Technician = {
   name: string;
   phone: string;
   type:
-    | "CAR_ACCESSORIES"
-    | "CCTV"
-    | "RESELLER_CAR"
-    | "RESELLER_CCTV"
-    | "BATTERY";
+    | "RESELLER_MIKOANI"
+    | "RESELLER_NJE_YA_NCHI"
+    | "RESELLER_KKOO"
+    | "MAFUNDI"
+    | "WALKING_CUSTOMERS";
   verified: boolean;
   createdAt: string;
 };

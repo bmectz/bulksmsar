@@ -34,11 +34,11 @@ export type SMSRecipient = $Result.DefaultSelection<Prisma.$SMSRecipientPayload>
  */
 export namespace $Enums {
   export const TechnicianType: {
-  CAR_ACCESSORIES: 'CAR_ACCESSORIES',
-  CCTV: 'CCTV',
-  RESELLER_CAR: 'RESELLER_CAR',
-  RESELLER_CCTV: 'RESELLER_CCTV',
-  BATTERY: 'BATTERY'
+  RESELLER_MIKOANI: 'RESELLER_MIKOANI',
+  RESELLER_NJE_YA_NCHI: 'RESELLER_NJE_YA_NCHI',
+  RESELLER_KKOO: 'RESELLER_KKOO',
+  MAFUNDI: 'MAFUNDI',
+  WALKING_CUSTOMERS: 'WALKING_CUSTOMERS'
 };
 
 export type TechnicianType = (typeof TechnicianType)[keyof typeof TechnicianType]
@@ -268,8 +268,8 @@ export namespace Prisma {
   export import Exact = $Public.Exact
 
   /**
-   * Prisma Client JS version: 6.16.3
-   * Query Engine version: bb420e667c1820a8c05a38023385f6cc7ef8e83a
+   * Prisma Client JS version: 6.19.1
+   * Query Engine version: c2990dca591cba766e3b7ef5d9e8a84796e47ab7
    */
   export type PrismaVersion = {
     client: string
@@ -282,6 +282,7 @@ export namespace Prisma {
    */
 
 
+  export import Bytes = runtime.Bytes
   export import JsonObject = runtime.JsonObject
   export import JsonArray = runtime.JsonArray
   export import JsonValue = runtime.JsonValue

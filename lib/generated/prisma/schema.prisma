@@ -15,11 +15,11 @@ datasource db {
 }
 
 enum TechnicianType {
-  CAR_ACCESSORIES
-  CCTV
-  RESELLER_CAR
-  RESELLER_CCTV
-  BATTERY
+  RESELLER_MIKOANI
+  RESELLER_NJE_YA_NCHI
+  RESELLER_KKOO
+  MAFUNDI
+  WALKING_CUSTOMERS
 }
 
 enum RecipientStatus {

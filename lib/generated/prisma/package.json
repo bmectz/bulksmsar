@@ -1,5 +1,5 @@
 {
-  "name": "prisma-client-8d22227b9af3c679f4a5b2ccc4211d1aa3035bf844fceb8f5613e4af3422072f",
+  "name": "prisma-client-b12adf04ee1f856a294c95a99c567f7c1d4d23ceb78e72280f591210b97a280e",
   "main": "index.js",
   "types": "index.d.ts",
   "browser": "default.js",
@@ -151,7 +151,7 @@
     },
     "./*": "./*"
   },
-  "version": "6.16.3",
+  "version": "6.19.1",
   "sideEffects": false,
   "imports": {
     "#wasm-engine-loader": {

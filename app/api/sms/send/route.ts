@@ -4,11 +4,11 @@ import AfricasTalking from "africastalking";
 
 type Body = {
   type:
-    | "CAR_ACCESSORIES"
-    | "CCTV"
-    | "RESELLER_CAR"
-    | "RESELLER_CCTV"
-    | "BATTERY";
+    | "RESELLER_MIKOANI"
+    | "RESELLER_NJE_YA_NCHI"
+    | "RESELLER_KKOO"
+    | "MAFUNDI"
+    | "WALKING_CUSTOMERS";
   message: string;
   from?: string;
 };
@@ -25,14 +25,16 @@ export async function POST(req: Request) {
   }
 
   // find technicians of that type
-  const technicians = await prisma.technician.findMany({ where: { type } });
+  const technicians = await prisma.technician.findMany({
+    where: { type, verified: true },
+  });
   if (!technicians || technicians.length === 0) {
     return NextResponse.json(
-      { error: "no technicians for selected type" },
+      { error: "no customers for selected type" },
       { status: 400 }
     );
   }
-  console.log("Technitians: ", technicians);
+  console.log("Customers: ", technicians);
 
   // create SMSMessage and recipients (initially all PENDING)
   const sms = await prisma.sMSMessage.create({
@@ -57,7 +59,7 @@ export async function POST(req: Request) {
     // console.log("ATS: ", AT_USERNAME, AT_API_KEY);
     //seend sms
     try {
-      console.log("sms1");
+      // console.log("sms1");
       // const AT = africastalking;
       const AT = AfricasTalking({
         apiKey: AT_API_KEY,
@@ -69,24 +71,24 @@ export async function POST(req: Request) {
       // });
       // console.log("AT: ", AT);
       const smsApi = AT.SMS;
-      console.log("sms2");
+      // console.log("sms2");
       // provider accepts either an array or comma separated list
       const to = technicians.map((t) => t.phone);
-      console.log("To: ", to);
-      console.log("TYPE: ", from);
+      // console.log("To: ", to);
+      // console.log("TYPE: ", from);
       const res = await smsApi.send({
         to,
         message,
         from,
       });
-      console.log("Response from AT: ", res);
-      console.log("sms3");
+      // console.log("Response from AT: ", res);
+      // console.log("sms3");
       // mark all recipients as SENT and store provider response in each recipient
       await prisma.sMSRecipient.updateMany({
         where: { messageId: sms.id },
         data: { status: "SENT", response: res as { data: string } },
       });
-      console.log("sms4");
+      // console.log("sms4");
 
       return NextResponse.json({
         success: true,
@@ -94,9 +96,9 @@ export async function POST(req: Request) {
         messageId: sms.id,
       });
     } catch (err: unknown) {
-      console.log("sms5");
+      // console.log("sms5");
       const errMsg = String((err as Error).message || err);
-      console.log("ERR SMS: ", errMsg);
+      // console.log("ERR SMS: ", errMsg);
       // mark recipients as FAILED with error
       await prisma.sMSRecipient.updateMany({
         where: { messageId: sms.id },

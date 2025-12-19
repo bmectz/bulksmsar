@@ -52,7 +52,7 @@ export default function Page() {
     fetchMessages();
   }
   async function handleDeleteTechnitian(technician: Technician) {
-    if (!confirm(`Futa huyu Fundi? (${technician.name})`)) return;
+    if (!confirm(`Futa huyu Mteja? (${technician.name})`)) return;
     setLoading(true);
     const res = await fetch(`/api/technicians/${technician.id}`, {
       method: "DELETE",
@@ -97,13 +97,13 @@ export default function Page() {
   return (
     <div className="m-4 md:m-6">
       <header className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">BM Fundi SMS — Simple</h1>
+        <h1 className="text-2xl font-bold">AREYONE SMS — Simple</h1>
         <div className="space-x-2 flex flex-col md:flex-row gap-2">
           <button
             onClick={() => setShowAdd(true)}
             className="px-3 py-2 bg-blue-600 text-white rounded"
           >
-            Sajili Fundi
+            Sajili Mteja
           </button>
           <button
             onClick={() => setShowSend(true)}
@@ -125,7 +125,7 @@ export default function Page() {
 
       <input
         type="text"
-        placeholder="Tafuta fundi..."
+        placeholder="Tafuta mteja..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         className="w-full border px-3 py-2 rounded mb-4 mx-4"
@@ -134,7 +134,7 @@ export default function Page() {
       <main className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* TECHNICIANS */}
         <section className="bg-white p-4 rounded shadow">
-          <h2 className="font-semibold mb-3">Mafundi ({filtered.length})</h2>
+          <h2 className="font-semibold mb-3">Wateja ({filtered.length})</h2>
           {loading ? (
             <Loader className="w-8 h-8 animate-spin" />
           ) : (
@@ -185,7 +185,7 @@ export default function Page() {
                 </div>
               ))}
               {filtered.length === 0 && (
-                <div className="text-sm text-gray-500">Hakuna fundi.</div>
+                <div className="text-sm text-gray-500">Hakuna Mteja.</div>
               )}
             </div>
           )}
